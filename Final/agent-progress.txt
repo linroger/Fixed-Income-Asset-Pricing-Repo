@@ -1,0 +1,76 @@
+Project overview:
+This project is a comprehensive fixed income asset pricing take-home exam focused on TIPS, nominal Treasuries, inflation swaps, hedging, PCA, and arbitrage analysis as of January 15, 2013. The required deliverables are a professional notebook and matching markdown report in `Codex-FIPS`, both built from the provided local CSV data and containing complete derivations, calculations, tables, and interpretations.
+
+Session log:
+
+- 2026-04-03 17:58 UTC | branch: master
+  Feature/bug worked on: Project intake and analysis scaffolding
+  Files touched: `handoff.md`, `feature_list.json`, `agent-progress.txt`
+  Summary:
+  - Read the exam instructions and confirmed the deliverable requirements.
+  - Inspected the helper Python code and the schema of the major CSV files.
+  - Identified parsing risks in the matrix-format cash-flow files and multi-row inflation swap headers.
+  Tests run and results:
+  - `sed -n '1,260p' Fixed_Income_Asset_Pricing_Final_Instructions.md` -> reviewed successfully.
+  - `python` schema inspection for core CSVs -> completed successfully; shapes/columns captured in `handoff.md`.
+  Remaining follow-ups / known issues:
+  - Need to parse `CF_Maturity_TIPS.csv`, `CFMatrixTreasuries.csv`, and `ZeroCouponInflationSwaps-Table.csv` robustly.
+  - Need to implement the reusable analytics pipeline and final report generation.
+
+Next steps:
+- Create `PLANS.md` and the `Codex-FIPS` workspace.
+- Build data cleaning/parsing helpers with unit-like sanity checks.
+- Implement Nelson-Siegel fitting and pricing/risk formulas with verification.
+
+- 2026-04-03 18:31 UTC | branch: master
+  Feature/bug worked on: Full fixed income analysis pipeline and final report generation
+  Files touched: `Codex-FIPS/fips_analysis.py`, `Codex-FIPS/build_report.py`, `Codex-FIPS/Fixed_Income_Asset_Pricing_Codex.ipynb`, `Codex-FIPS/Fixed_Income_Asset_Pricing_Codex.md`, `handoff.md`, `feature_list.json`, `agent-progress.txt`
+  Summary:
+  - Implemented reusable loaders for the cross-sectional, time-series, inflation swap, CPI, and matrix-format cash-flow data.
+  - Fitted Nelson-Siegel term structures for real and nominal rates using multistart optimization and the correct dirty-price convention for nominal Treasuries.
+  - Computed breakeven inflation, duration, convexity, inflation duration, inflation swap implied curves, hedge ratios, shock-matched hedge ratios, PCA, and an ex-post hedge performance study.
+  - Generated and executed the final notebook and exported the matching markdown report in `Codex-FIPS`, alongside interactive Plotly figure HTML files.
+  Tests run and results:
+  - `python -m py_compile Codex-FIPS/build_report.py Codex-FIPS/fips_analysis.py` -> passed.
+  - `python Codex-FIPS/build_report.py` -> passed; notebook executed end-to-end and markdown export created.
+  - Notebook audit via `nbformat` -> 13 code cells, 25 markdown cells, 0 execution errors.
+  - Markdown section audit -> all required sections and selected subquestions present.
+  Remaining follow-ups / known issues:
+  - None required for the user request.
+
+Next steps:
+- If a later session wants to refine the report further, the main opportunities are cosmetic only: static image export for the markdown version, deeper discussion of funding/liquidity risk in the arbitrage section, and optional additional robustness checks for swap discounting after January 2013.
+
+- 2026-04-04 06:25 UTC | branch: master
+  Feature/bug worked on: Manual QA review of LaTeX derivations in final report
+  Files touched: `handoff.md`, `agent-progress.txt`
+  Summary:
+  - Performed a line-by-line manual review of the report's mathematical derivations, focusing on the Fisher/breakeven decomposition, Nelson-Siegel pricing objective, TIPS duration/convexity, inflation duration, Treasury hedge ratio, and zero-coupon inflation swap pricing/sensitivities.
+  - Confirmed the bond-side derivations are mathematically sound under the report's stated assumptions.
+  - Identified one material notation issue in the inflation swap derivation and two lower-severity clarity issues involving the swap nominal-rate sensitivity statement and the hedge-ratio sign convention.
+  Tests run and results:
+  - Manual inspection of `Codex-FIPS/Fixed_Income_Asset_Pricing_Codex.md` with line numbers -> completed successfully.
+  - No code or report content changed in this review pass.
+  Remaining follow-ups / known issues:
+  - Optional future patch: define `Z_r(0,T)` explicitly in the swap section and tighten the sign/assumption language in the relevant equations.
+
+Next steps:
+- If the user wants the report revised, patch the inflation swap notation first, then clean up the minor sign and wording issues without changing the core numerical results.
+
+- 2026-04-04 07:05 UTC | branch: master
+  Feature/bug worked on: Report enhancement pass for mathematical exposition and figure presentation
+  Files touched: `Codex-FIPS/fips_analysis.py`, `Codex-FIPS/build_report.py`, `Codex-FIPS/Fixed_Income_Asset_Pricing_Codex.ipynb`, `Codex-FIPS/Fixed_Income_Asset_Pricing_Codex.md`, `handoff.md`, `agent-progress.txt`
+  Summary:
+  - Expanded the generated notebook and markdown report with more detailed step-by-step derivations, explicit numerical substitutions, and longer interpretive explanations.
+  - Improved the Plotly figure system with a shared visual style, bottom-anchored legends, and additional charts: breakeven curve comparison, Nelson-Siegel fit diagnostics, finite-shock hedge ratios, swap-basis term structure, and a PCA scree plot.
+  - Tightened the inflation swap notation by defining the inflation-indexed discount object explicitly and carrying the algebra through to the swap-implied real-rate formula step by step.
+  Tests run and results:
+  - `python -m py_compile Codex-FIPS/build_report.py Codex-FIPS/fips_analysis.py` -> passed.
+  - `python Codex-FIPS/build_report.py` -> passed; regenerated and re-executed the notebook and markdown export.
+  - Notebook audit via `nbformat` -> 38 cells, 13 code cells, 25 markdown cells, 0 execution errors.
+  - Mathematical regression checks -> passed for analytical vs finite-difference duration/convexity, 10Y breakeven identity, 10Y swap-implied real-rate identity, nominal hedge ratio identity, and final-date hedge performance ranking.
+  Remaining follow-ups / known issues:
+  - The markdown export is analytically complete, but the embedded Plotly HTML is still visually heavy in raw markdown form.
+
+Next steps:
+- If a later session wants to polish the deliverable further, consider adding static preview images for the markdown report while retaining the standalone interactive HTML charts.

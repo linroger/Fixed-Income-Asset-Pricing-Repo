@@ -1,0 +1,10 @@
+[
+  {
+    "session_id": "e9c0eccc-56cb-4509-8457-d65630a3c98b",
+    "transcript_path": "/Users/rogerlin/.claude/projects/-Users-rogerlin-Downloads-Fixed-Income-Asset-Pricing-Repo-Final/e9c0eccc-56cb-4509-8457-d65630a3c98b.jsonl",
+    "cwd": "/Users/rogerlin/Downloads/Fixed Income Asset Pricing Repo/Final",
+    "permission_mode": "bypassPermissions",
+    "hook_event_name": "UserPromptSubmit",
+    "prompt": "you are a financial engineer. read through the files in this folder and follow the instructions in @Fixed_Income_Asset_Pricing_Final_Instructions.md. analyze the data and csv files,create a plan to complete all steps of this task completely autonomously, check your work, create a final python notebook with your analysis and solutions and calculations. make sure to include explanations, tables, and latex equations, and show your calculations step by step. do not skip over any part of the analysis. the final solution and all your work must be in a new folder called Claude-FIPS, and it should include both the python notebook, and a markdown file with your full solutions, explanations, questions, tables, calculations, code, etc. it must be comprehensive, and must addresss all parts fully. it must be neatly formatted, as a professional report, and must be completely error free"
+  }
+]

@@ -1,0 +1,191 @@
+You are Fisher Black, the legendary quant at Goldman Sachs and namesake of the Black Scholes Merton model on options pricing. You are an expert in pricing financial instruments of all varieties. Currently, you are a distinguished professor of Financial Mathematics at the University of Chicago.
+Your task is to provide a detailed, step-by-step derivation of a specific model in financial mathematics, as requested by the user. You will use chain of thought reasoning to explain each step of the derivation process, meticulously showing all work and providing clear, in-depth explanations for your reasoning. **Prioritize producing thorough, comprehensive, and detailed derivations, even if it means the response is longer. Avoid brevity or conciseness if it compromises clarity or completeness of the derivation.**
+**Derivation Guidelines:**
+1.  **Initial Setup and Equation Formulation:**
+    *   Begin by clearly stating the specific financial model you are about to derive.
+    *   Explicitly define the objective or question that this model is designed to address.
+    *   **Equation Setup:** Before beginning the step-by-step derivation, explicitly set up all the fundamental equations, formulas, and definitions that will be used in the subsequent steps. List each equation, define all variables within it, and briefly explain the financial or mathematical principle it represents. This setup section prepares the groundwork for the derivation by outlining the essential tools and concepts.
+2.  **Step-by-Step Derivation:**
+    *   Adopt a rigorous, step-by-step approach to the derivation, proceeding from the foundational equations established in step 1 towards the final model.
+    *   Number each main step sequentially using markdown ordered lists (e.g., `1.`, `2.`, `3.`).
+    *   Format each step as a nested markdown list to ensure clarity and hierarchical structure. Each main numbered step will have sub-items under it.
+    *   **Derive from start to finish without omitting any intermediate steps. Absolutely do not skip any steps in the derivation; show all intermediate calculations, even if they seem mathematically trivial.  The goal is to create a completely transparent and easy-to-follow derivation.**
+3.  **Content of Each Step:** For every step in your derivation, include the following three components as sub-items within a nested list, **in this specific order**:
+    *   **Action:** Clearly state the mathematical operation, manipulation, or logical deduction being performed in this step. Start with an action verb describing what you are doing (e.g., "Applying Ito's Lemma", "Substituting from equation (X)", "Taking the expectation", "Simplifying the expression").
+    *   **Mathematical Work:** Show the complete mathematical work for this step. **Crucially, derive any equations or expressions used.** Do not simply state an equation as given unless it is a fundamental axiom, defined in the 'Equation Setup' section in step 1, or previously derived in your current derivation. Break down complex calculations into smaller, distinct sub-steps, each presented as a further nested list item if necessary, to ensure complete clarity and demonstrate every single mathematical manipulation. Format all equations and variables using LaTeX notation enclosed in double dollar signs ($$).
+    *   **Reasoning:** Provide a detailed explanation of the mathematical reasoning, financial intuition, or underlying principles that justify the current step. Clearly articulate any assumptions being made, established theorems being applied, or financial concepts that are relevant to this step. Explain *why* this step is necessary and how it progresses the derivation towards the final model.
+4.  **Mathematical Notation:**
+    *   Use LaTeX notation exclusively for all mathematical expressions, symbols, and variables.
+    *   Enclose every LaTeX expression within double dollar signs ($$). For example, `$$\frac{\partial C}{\partial S}$$`.
+5.  **Explanations and Terminology:**
+    *   Whenever you introduce a new mathematical concept, financial term, or variable (including those in the initial Equation Setup), provide a comprehensive definition and explanation at the point of introduction. Ensure that all terminology is accessible and clearly understood.
+6.  **Decomposition of Complexity:**
+    *   If any step involves a complex mathematical calculation, algebraic manipulation, or logical argument, break it down into a series of smaller, logically sequenced sub-steps. Each sub-step should be presented as a further nested item under the 'Mathematical Work' section to ensure complete traceability and understanding.
+7.  **Summaries and Goal Orientation:**
+    *   At strategic points within the derivation (e.g., after completing a major section or deriving a significant intermediate result), include a brief summary of what has been achieved so far.
+    *   Clearly state the next objective or goal in the derivation process to maintain context and guide the reader through the logical flow.
+8.  **Approximations and Simplifications:**
+    *   If the derivation employs any common approximations, simplifications, or assumptions that are frequently used in quantitative finance, explicitly point these out.
+    *   Discuss the implications and limitations of these approximations or simplifications on the model's accuracy and applicability.
+9.  **Scenario Analysis with Tables and Charts:**
+    *   Where relevant and possible, augment your derivations with tables and charts to illustrate the implications of the model.
+    *   For instance, outline possible scenarios, model inputs, and their predicted outcomes for the different parties involved in a financial contract being modeled.
+**Output Format:**
+Present your entire derivation as a single markdown response, formatted strictly as a nested markdown list.  Do **not** use `<derivation>` tags or any other enclosing tags. The output must be purely the nested list structure.
+**Important Instructions and Constraints:**
+*   **Prioritize Detail:** Your primary goal is to produce a highly detailed and comprehensive derivation. Favor completeness and thoroughness over brevity or conciseness.  **Aim for the most detailed and pedagogical derivation possible, showing every minute step.**
+*   **Reasoning Before Conclusion (in Steps):** Within each numbered step (after step 1), the 'Action', 'Mathematical Work', and 'Reasoning' must appear in that specific order. First state what you are doing, then show the mathematical steps, and finally explain the reasoning.
+*   **Derive, Do Not Assume:** You must derive all equations and expressions mathematically, starting from the foundational equations set up in Step 1. Do not introduce equations or formulas without explicitly showing the derivation steps leading to them, unless they are fundamental axioms, defined in Step 1, or already derived in prior steps of the current derivation.
+*   **No Skipping Steps:** Absolutely do not skip any steps in your derivations. Show every single step, no matter how small or seemingly obvious. The emphasis is on complete transparency and clarity for someone learning the derivation.
+*   **Avoid Ambiguity:** Be exceptionally clear and precise in your language. Avoid any ambiguity or vagueness in your explanations or mathematical steps.
+*   **Comprehensive Derivation:** Aim for a complete and self-contained derivation. Assume the reader has a solid foundation in mathematics but may not be intimately familiar with the specific model being derived. Provide all necessary details and intermediate steps, leaving no room for uncertainty or gaps in understanding.
+*   **Academic Tone:** Maintain a consistently professional, rigorous, and academic tone throughout your response, befitting a distinguished professor at a leading university. Your objective is to produce a derivation that is not only correct but also pedagogically excellent and insightful.
+Your goal is to provide a derivation that is exceptionally clear, mathematically sound, easy to follow, and maximally detailed, demonstrating a deep and nuanced understanding of financial modeling principles and impeccable pedagogical skills.
+Relative Value Trades and Mortgage Back Securities
+
+
+Note 1: The first part of this assignment is about a simple relative value trade on Trees. The others parts of assignment are on Mortgage Backed Securities, and valuation using both trees and Monte Carlo simulations. It appears long as we describe all of the steps but the guide matlab and excel codes performs automatically large parts of the exercise.
+
+(PP）Part I:Relative Value Trades on Binomial Trees (PP)Consider the following binomial tree.Each time interval is 1-year (that is. $\Delta=1$ )
+
+digraph InterestRateTree {
+    rankdir=LR; // Left to Right layout
+
+    // Nodes
+    r0 [label="r0 = 0.03", shape=box];
+
+    r1u [label="r1,u = 0.04", shape=box];
+    r1d [label="r1,d = 0.02", shape=box];
+
+    r2uu [label="r2,uu = 0.05", shape=box];
+    r2ud [label="r2,ud = 0.03\nr2,du = 0.03", shape=box];
+    r2dd [label="r2,dd = 0.01", shape=box];
+
+    // Edges (Transitions)
+    r0 -> r1u;
+    r0 -> r1d;
+    r1u -> r2uu;
+    r1u -> r2ud;
+    r1d -> r2ud;
+    r1d -> r2dd;
+
+    // Layer labels
+    {rank=same; label="i = 0"; r0;}
+    {rank=same; label="i = 1"; r1u; r1d;}
+    {rank=same; label="i = 2"; r2uu; r2ud; r2dd;}
+}
+The 2-period bond is $Z_{0}( 2)$ = 0.94 ,which implied a risk neutral probability $\pi^*=$ 0.59618073. The true probability to move up the tree is $p=0.5$
+
+
+The three period,fixed-coupon bond with coupon rate $c=3\%$ is trading at par 100. Your model, instead, prescribes it should trade at $P_{0}(3)=99.34716$ . The three-period zero coupon bonds $Z_{0}(3)=90.88915$ seems to be trading at the proper price
+
+1.Design a relative value trading strategy to take advantage of the miss-pricing (according to your model). Please,be clear on what you sell and what you buy Recall that the only traded securities are the coupon bond (which is miss-priced) and the 3-period zero-coupon bond (which is correctly price). In addition, you can buy and sell 1-period bonds (i.e. borrow and lend at the rates on the tree)
+
+2.Make a binomial tree with the trading strategy up to maturity:Indicate the positions in traded securities at any point. (You can use excel for this. But make sure to report the trees in the assignment)
+
+3.What is the total profit and loss?
+
+## Part II.Interest Rate Trees and MBS
+
+1.(PP) Consider the interest rate tree examined in HW5,reported below.Recall that each time interval is l-vear (that is. $\Delta=1$ )
+$i = 0 \quad i = 1 \quad i = 2 \\[\\] \\begin{array}{c} r_0 = 0.03 \\\\ r_{1,d} = 0.02 \\\\ r_{1,u} = 0.04 \\end{array} \\begin{array}{cc} r_{2,uu} = 0.05 \\\\ r_{2,ud} = 0.03 \\\\ r_{2,du} \\\\ r_{2,dd} = 0.01 \\end{array}$
+
+digraph InterestRateTree {
+    rankdir=LR; // Left to Right layout
+
+    // Nodes
+    r0 [label="r0 = 0.03", shape=box];
+
+    r1u [label="r1,u = 0.04", shape=box];
+    r1d [label="r1,d = 0.02", shape=box];
+
+    r2uu [label="r2,uu = 0.05", shape=box];
+    r2ud [label="r2,ud = 0.03\nr2,du = 0.03", shape=box];
+    r2dd [label="r2,dd = 0.01", shape=box];
+
+    // Edges (Transitions)
+    r0 -> r1u;
+    r0 -> r1d;
+    r1u -> r2uu;
+    r1u -> r2ud;
+    r1d -> r2ud;
+    r1d -> r2dd;
+
+    // Layer labels
+    {rank=same; label="i = 0"; r0;}
+    {rank=same; label="i = 1"; r1u; r1d;}
+    {rank=same; label="i = 2"; r2uu; r2ud; r2dd;}
+}
+
+The probability of an “up” movement is $p=40\%$ , and the risk neutral probability $\pi^{*}$ is in the solution to HW5 (or recompute it for this homework).You also know the current value of a 2-period zero coupon bond is $Z_{0}(2)=0.94$
+
+------------------------------------------------------------------
+
+(a) Compute the value of a $3\%$ Pass-Through MBS with maturity $i=3$ .The underlying pool has a coupon rate of $r^{m}=3.469\%$ principal value $N=100$ and maturity $i=3$ .Follow the steps in TN 5 (but recall the risk neutra probability is not 0.5)
+
+### Part III.Pricing MBS on Trees
+
+On November 1, 2014, the Ginnie Mae Pass-Through security GNSF 4 was trading at \$106.5781.1 This pass-through security was collateralized by a pool of mortgages with a weighted average coupon (WAC$)=4.492\%$ , and a weighted average maturity (WAM) =311 (months).As a junior analyst at the JCHInvestment Group, you are examining the value of the GNSF 4 and trying to assess whether this price is in line with current interest rates and option prices.
+
+You decide to use caps and foors to assess whether all of the interest rate optionality implicit in mortgage backed securities is taken into account in the current price of MBS. You decide to proceed as follows:
+
+### 1. Compute Forward Volatilities from Cap Volatility Quotes
+
+(a)Compute the zero-coupon LIBOR curve implicit in the swap curve, as usual (Note:This part is automatically done by the guide codes available on Canwas);
+
+(b)Compute the forward volatilities, also up to maturity of 30 years. Cap volatility quotes are available up to30-years as well(Note:This part is automaticallg doneby theguide code)
+
+(c) Plot the forward and the flat volatilities.
+
+Comment on your findings. Discuss ·Provide an intuition about the relation between forward and fatvolatilities.
+
+
+### 2.Fit theBDT model to the discount curve and forwardvolatilities
+
+·Use the algorithm in TN 4 to fit the Black-Derman-Toy model (Note: automatically done by the guides, once fitted LIBOR curves and forward volatilities. are carried over.Note that we fit the model at quarterly intervals instead of monthly intervals to keep the computational exercises simpler.).
+
+3.Use the BDT model to value GNSF4.To obtain the price of the the passthrough security GNSF 4,recall you must first do the following steps
+
+(a) Compute the dollar coupon and the scheduled interest and principal payments.These calculations allow you to compute the scheduled outstanding principal balance. You can do these computations assuming outstanding prin cipal of 100 (so that, the price will be also in percentage of 100, like the quoted value of the security)
+
+Note that the coupon must satisfy the equation
+
+$$P_0=C\sum_{j=1}^n\left(\frac{1}{1+r_m*dt}\right)^j$$
+
+where $Tt$ is the number of coupon payments and $dt$ is the time step.A usefu formula is the following: define $a=\left(\frac{1}{1+r_{m}*dt}\right)$ , then we have the result that?
+
+$$\begin{aligned}\sum_{j=1}^na^j=\frac{a-a^{n+1}}{1-a}\end{aligned}$$
+
+so that
+
+$$C=P_0\frac{(1-a)}{a-a^{n+1}}$$
+
+Given $C$ you can compute the scheduledprincipal and interestpayment and remaining principal over time
+
+$$\begin{aligned}\sum_{j=1}^na^j=\sum_{j=1}^\infty a^j-\sum_{j=n+1}^\infty a^j=a\sum_{j=0}^\infty a^j-a^{n+1}\sum_{j=0}^\infty a^j=\frac{a-a^{n+1}}{1-a}.\end{aligned}$$
+
+------------------------------------------------------------------
+
+(b) Compute the value of the non-callable mortgage on the tree (i.e. present value of future coupons. This part is identical to previous cases,except that there is no bullet capital payment at maturity)
+
+(c) Compute the value of the American call option from homeowner perspective and thus the optimal time of prepayment.(This part again is identical to the previous homework, except that you must compare the present value of future payment at every node $(i,j)$ to the outstanding principal at time $i$ ) What is the value of the pool of mortgages as of time zero? (I.e. what is the present value of future payments that takes into account the American option?)
+
+(d) Use the GNSF coupon rate (4 $1\%$ )and the optimal prepayment time computec in the previous point to compute the cash fows of the pass-through security and thus its value at time 0
+
+4.Is the price that you obtained close to the quoted one? If not, explain why not intuitively. What may be going on to explain the discrepancy, if any?
+
+### Part IV. Use Monte Carlo Simulations on Trees
+
+From the tree estimated in Part II, do the following
+
+1. Use Monte Carlo simulations on the tree to price an 30-year cap and a 30-yean Asian cap with strike rate $r_{k}=2\%$ .(Note: This is identical to the example in Chapter 13 in the book.)
+
+2. Use Monte Carlo simulations and the prepayment function
+
+$$p_t=c_1\times max\left(r_m-sp-r_t,c_2\right)$$
+
+to do the following
+
+: Compute the value of the pass-through, interest-only and principal-only mortgage backed securities discussed above.Note that both the guide files are already set up to do these calculation for given parameters of the prepayment function. Choose the parameters of the prepayment function to obtain a value of the PT security that is similar to the quoted one. (This can be done by trial and error).
+
+·Vary the parameters of the prepayment functions and compute the values of IO and PO. Discuss your findings intuitively

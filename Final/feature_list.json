@@ -1,0 +1,91 @@
+[
+  {
+    "id": "feature_scaffold_codex_fips_workspace",
+    "category": "project",
+    "description": "Create a dedicated `Codex-FIPS` workspace with reproducible notebook and markdown deliverables.",
+    "steps": [
+      "Create the `Codex-FIPS` folder",
+      "Place the final notebook in the folder",
+      "Place the final markdown report in the folder",
+      "Ensure outputs are generated from the local project data"
+    ],
+    "passes": true
+  },
+  {
+    "id": "feature_real_nominal_curve_analysis",
+    "category": "analytics",
+    "description": "Estimate real and nominal Nelson-Siegel term structures, forward curves, and breakeven inflation, then analyze their historical behavior.",
+    "steps": [
+      "Fit a Nelson-Siegel model to January 15 2013 TIPS data",
+      "Fit a Nelson-Siegel model to January 15 2013 nominal Treasury data",
+      "Plot spot and forward curves for both",
+      "Compute and interpret breakeven inflation curves",
+      "Analyze monthly time series of nominal, real, and breakeven rates"
+    ],
+    "passes": true
+  },
+  {
+    "id": "feature_duration_convexity_hedging",
+    "category": "risk",
+    "description": "Derive and compute TIPS and Treasury duration/convexity, then design duration and convexity hedges for the JCH position.",
+    "steps": [
+      "Derive TIPS duration and convexity with respect to nominal term structure shifts",
+      "Compute duration and convexity for the Jan 15 2022 TIPS",
+      "Compute duration and convexity for the Feb 15 2022 Treasury note",
+      "Construct a duration hedge ratio",
+      "Construct a hedge for large rate moves using convexity"
+    ],
+    "passes": true
+  },
+  {
+    "id": "feature_inflation_duration_and_swaps",
+    "category": "derivatives",
+    "description": "Derive inflation duration, value zero-coupon inflation swaps, compare implied curves, and build nominal-plus-inflation hedges.",
+    "steps": [
+      "Derive inflation duration for TIPS holding nominal rates fixed",
+      "Derive and implement zero-coupon inflation swap valuation formulas",
+      "Compare swap-implied real and breakeven curves with bond-implied curves",
+      "Compute swap sensitivities to nominal rates and breakeven inflation",
+      "Construct an optimal duration and inflation hedge"
+    ],
+    "passes": true
+  },
+  {
+    "id": "feature_hedge_backtest",
+    "category": "validation",
+    "description": "Test hedged versus unhedged performance using post-January 15 2013 data.",
+    "steps": [
+      "Use the time-series bond data after January 15 2013",
+      "Compute unhedged TIPS value changes",
+      "Compute hedged portfolio value changes with and without inflation swap overlay",
+      "Summarize hedge effectiveness"
+    ],
+    "passes": true
+  },
+  {
+    "id": "feature_factor_and_arbitrage_analysis",
+    "category": "research",
+    "description": "Perform PCA on breakeven rates and analyze arbitrage or relative-value opportunities across TIPS, nominal bonds, and inflation swaps.",
+    "steps": [
+      "Run PCA on breakeven inflation rates",
+      "Interpret level, slope, and curvature style factors if present",
+      "Discuss a factor-based hedge design",
+      "Measure pricing gaps across TIPS, Treasuries, and swaps",
+      "Propose and evaluate a potential arbitrage trade and its risks"
+    ],
+    "passes": true
+  },
+  {
+    "id": "feature_professional_reporting",
+    "category": "presentation",
+    "description": "Produce a professional internal report with step-by-step derivations, equations, tables, figures, and explanatory narrative for every question.",
+    "steps": [
+      "Restate every question and sub-question in order",
+      "Include LaTeX equations and derivations",
+      "Include pandas tables and Plotly figures",
+      "Explain assumptions, methodology, results, and interpretations",
+      "Execute the notebook cleanly and ensure the markdown report matches"
+    ],
+    "passes": true
+  }
+]

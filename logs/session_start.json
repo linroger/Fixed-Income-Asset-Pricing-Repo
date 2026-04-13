@@ -1,0 +1,10 @@
+[
+  {
+    "session_id": "b5e5fdac-6090-449a-89b4-e5d6052df726",
+    "transcript_path": "/Users/rogerlin/.claude/projects/-Users-rogerlin-Downloads-Fixed-Income-Asset-Pricing-Repo/b5e5fdac-6090-449a-89b4-e5d6052df726.jsonl",
+    "cwd": "/Users/rogerlin/Downloads/Fixed Income Asset Pricing Repo",
+    "hook_event_name": "SessionStart",
+    "source": "startup",
+    "model": "claude-opus-4-6[1m]"
+  }
+]

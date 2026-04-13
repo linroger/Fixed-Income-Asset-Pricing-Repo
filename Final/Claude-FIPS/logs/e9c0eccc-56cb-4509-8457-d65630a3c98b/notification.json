@@ -1,0 +1,26 @@
+[
+  {
+    "session_id": "e9c0eccc-56cb-4509-8457-d65630a3c98b",
+    "transcript_path": "/Users/rogerlin/.claude/projects/-Users-rogerlin-Downloads-Fixed-Income-Asset-Pricing-Repo-Final/e9c0eccc-56cb-4509-8457-d65630a3c98b.jsonl",
+    "cwd": "/Users/rogerlin/Downloads/Fixed Income Asset Pricing Repo/Final/Claude-FIPS",
+    "hook_event_name": "Notification",
+    "message": "Claude is waiting for your input",
+    "notification_type": "idle_prompt"
+  },
+  {
+    "session_id": "e9c0eccc-56cb-4509-8457-d65630a3c98b",
+    "transcript_path": "/Users/rogerlin/.claude/projects/-Users-rogerlin-Downloads-Fixed-Income-Asset-Pricing-Repo-Final/e9c0eccc-56cb-4509-8457-d65630a3c98b.jsonl",
+    "cwd": "/Users/rogerlin/Downloads/Fixed Income Asset Pricing Repo/Final/Claude-FIPS",
+    "hook_event_name": "Notification",
+    "message": "Claude is waiting for your input",
+    "notification_type": "idle_prompt"
+  },
+  {
+    "session_id": "e9c0eccc-56cb-4509-8457-d65630a3c98b",
+    "transcript_path": "/Users/rogerlin/.claude/projects/-Users-rogerlin-Downloads-Fixed-Income-Asset-Pricing-Repo-Final/e9c0eccc-56cb-4509-8457-d65630a3c98b.jsonl",
+    "cwd": "/Users/rogerlin/Downloads/Fixed Income Asset Pricing Repo/Final/Claude-FIPS",
+    "hook_event_name": "Notification",
+    "message": "Claude is waiting for your input",
+    "notification_type": "idle_prompt"
+  }
+]
